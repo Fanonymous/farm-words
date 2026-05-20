@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farm Words - Splash Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "scrim": "rgba(0, 0, 0, 0.30)",
+                        "sunlight-yellow": "#F4D03F",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001f29",
+                        "on-primary-fixed-variant": "#215100",
+                        "on-surface": "#191c1d",
+                        "secondary": "#0c6780",
+                        "secondary-fixed-dim": "#89d0ed",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "outline-variant": "#c1cab5",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#ff9a8b",
+                        "success-glow": "#A8E063",
+                        "outline": "#717a68",
+                        "on-tertiary-container": "#8e130c",
+                        "secondary-fixed": "#baeaff",
+                        "on-primary-container": "#215100",
+                        "surface-container-high": "#e7e8e9",
+                        "on-surface-variant": "#41493a",
+                        "on-background": "#191c1d",
+                        "primary-container": "#7ec850",
+                        "background": "#f8f9fa",
+                        "glass-border": "rgba(255, 255, 255, 0.50)",
+                        "primary-fixed-dim": "#8eda5f",
+                        "inverse-surface": "#2e3132",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#092100",
+                        "on-tertiary-fixed-variant": "#8e130c",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#004d62",
+                        "on-secondary-container": "#09657f",
+                        "primary": "#2e6c00",
+                        "primary-fixed": "#a9f778",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-tint": "#2e6c00",
+                        "on-tertiary-fixed": "#410000",
+                        "inverse-primary": "#8eda5f",
+                        "secondary-container": "#9ae1ff",
+                        "glass-surface": "rgba(255, 255, 255, 0.25)",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "tertiary": "#b02d21",
+                        "surface": "#f8f9fa",
+                        "surface-container-highest": "#e1e3e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "unit": "8px",
+                        "container-margin": "32px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Be Vietnam Pro", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "sans-serif"],
+                        "label-capsule": ["Be Vietnam Pro", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "body-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "display-lg-mobile": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-md": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+                        "label-capsule": ["20px", { "lineHeight": "24px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    },
+                    "animation": {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    "keyframes": {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '.8', transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            /* Prevent scrolling on splash screen */
+            overflow: hidden;
+            /* Base font */
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(168, 224, 99, 0.2);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 20px rgba(244, 208, 63, 0.4); /* Sunlight Yellow Glow */
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-button:active {
+            transform: scale(0.96);
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Full screen background image setup */
+        .bg-farm-landscape {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface relative w-full h-screen flex flex-col items-center justify-center">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0 bg-farm-landscape" data-alt="A vibrant, colorful American farm landscape with rolling green hills, a bright blue sky with fluffy white clouds, and a distant red barn. The scene is lit with warm, cheerful sunlight, creating a nurturing and magical atmosphere. The style is highly polished, resembling a high-fidelity 3D animated movie set with soft lighting and vibrant greens and blues." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjQcLiQDu7iiinnbEi_NSJMxi09909cjgIGJkVxzMhHBS3hO2P-Vl1ozHJul3DFa9XPyFDkwcgcCIx5rB5cy8sf4VekkOx0AoVXFowsu7d6EMkRDmSSD4Mq-6LdlcZzhbtqSrSjYlUUmUXbr9xRCAwOiIgHNCdN71HknEIoDd7JQCghvnLxEBdMU3vMxVek7ZXK0IPiFwhIkzbvI5kJeVXnho7R0AY6-Wvf1Ufxuyv2KfK7mXFCTNrsGp8AwmbaM_zqMeuvWOqziln');">
+</div>
+<!-- Scrim for depth, pushing background slightly back -->
+<div class="absolute inset-0 z-10 bg-scrim/10 pointer-events-none"></div>
+<!-- Main Content Canvas -->
+<div class="relative z-20 flex flex-col items-center justify-between h-full w-full px-container-margin py-xl max-w-md mx-auto">
+<!-- Top Spacer -->
+<div class="w-full flex-1"></div>
+<!-- Center: Logo Area -->
+<div class="flex flex-col items-center justify-center flex-[2] relative">
+<!-- Cute Chicken (Decorative Image) -->
+<div class="absolute -top-16 right-4 w-24 h-24 z-30 animate-float" style="animation-delay: 0.5s;">
+<img alt="Cute cartoon chicken" class="w-full h-full object-cover rounded-full border-4 border-white shadow-lg" data-alt="A cute, stylized small chicken character, designed with soft, rounded shapes and a vibrant, friendly expression. The chicken has bright yellow feathers and a small red comb, looking curious and playful. It is rendered in a high-fidelity 3D style that feels tactile and toy-like, fitting seamlessly into a premium educational game environment with soft, ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbybz8qB1qvYie1tGEKtJ1uaCcLXRF5aMzms_dEv45iHiPD-b4SCMHz73Q-FtDFphKhQaUOfzpRSk0Ch1V4x7aNc8i3JRTgA4TVj0tPQ5rZj5NExo2KdslxWsHUFpmXVCSAqYCyMFP-h3SsWhnjK58plXehyuqytzaoJEhSSDxHxSEd0Hut9RUI3B3hG-1CcfeNvv-7eK9w8dh0zdcVOherwAiDY7b0zuEd5CDMWW4ktaADZ0sYIslZk1vEVCgs8zvFTenQWeMoPBg"/>
+</div>
+<!-- Logo Text -->
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-white text-center text-glow drop-shadow-xl relative z-20">
+                Farm Words
+            </h1>
+</div>
+<!-- Bottom: Play Button Area -->
+<div class="flex flex-col items-center justify-center flex-1 w-full pb-lg gap-lg">
+<!-- Play Button -->
+<button class="glass-button w-full max-w-[280px] py-md px-xl rounded-full flex items-center justify-center gap-sm animate-float group">
+<span class="material-symbols-outlined text-white text-[32px]" style="font-variation-settings: 'FILL' 1;">
+                    play_arrow
+                </span>
+<span class="font-headline-md text-headline-md text-white">
+                    Play
+                </span>
+</button>
+</div>
+<!-- Bottom Left: Volume Control -->
+<div class="absolute bottom-container-margin left-container-margin z-30">
+<button class="glass-panel w-16 h-16 rounded-full flex items-center justify-center hover:scale-95 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-[28px]" style="font-variation-settings: 'FILL' 1;">
+                    volume_up
+                </span>
+</button>
+</div>
+</div>
+<!-- Micro-interaction script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const playButton = document.querySelector('button.glass-button');
+            const volumeButton = document.querySelector('button.glass-panel');
+            
+            // Simple ripple-like effect on play button click
+            playButton.addEventListener('click', function(e) {
+                // Add a brief scale down class that CSS handles
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                    // Ideally, navigate to next screen here
+                    console.log('Play initiated');
+                }, 150);
+            });
+
+            // Toggle volume icon
+            let isMuted = false;
+            volumeButton.addEventListener('click', function() {
+                const iconSpan = this.querySelector('.material-symbols-outlined');
+                isMuted = !isMuted;
+                
+                // Add a small bounce animation
+                this.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    iconSpan.textContent = isMuted ? 'volume_off' : 'volume_up';
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body></html>

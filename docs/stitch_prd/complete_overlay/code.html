@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Celebration Popup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom animations for the celebration vibe */
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(244, 208, 63, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(244, 208, 63, 0.8); }
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+        }
+        
+        .animate-bounce-subtle { animation: bounce-subtle 3s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .animate-pop-in { animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .animate-sparkle { animation: sparkle 1.5s ease-in-out infinite; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        
+        /* Glassmorphism specifics from Brand Anchors */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.35); /* Thicker for focal card */
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.50); /* Specular highlight */
+        }
+        .glass-button {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.50);
+            transition: all 0.2s ease-out;
+        }
+        .glass-button:active {
+            transform: scale(0.96);
+            background: rgba(255, 255, 255, 0.45); /* Thicken on press */
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "scrim": "rgba(0, 0, 0, 0.30)",
+                    "sunlight-yellow": "#F4D03F",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#001f29",
+                    "on-primary-fixed-variant": "#215100",
+                    "on-surface": "#191c1d",
+                    "secondary": "#0c6780",
+                    "secondary-fixed-dim": "#89d0ed",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f3f4f5",
+                    "tertiary-fixed-dim": "#ffb4a9",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "outline-variant": "#c1cab5",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#ff9a8b",
+                    "success-glow": "#A8E063",
+                    "outline": "#717a68",
+                    "on-tertiary-container": "#8e130c",
+                    "secondary-fixed": "#baeaff",
+                    "on-primary-container": "#215100",
+                    "surface-container-high": "#e7e8e9",
+                    "on-surface-variant": "#41493a",
+                    "on-background": "#191c1d",
+                    "primary-container": "#7ec850",
+                    "background": "#f8f9fa",
+                    "glass-border": "rgba(255, 255, 255, 0.50)",
+                    "primary-fixed-dim": "#8eda5f",
+                    "inverse-surface": "#2e3132",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#092100",
+                    "on-tertiary-fixed-variant": "#8e130c",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "on-secondary-container": "#09657f",
+                    "primary": "#2e6c00",
+                    "primary-fixed": "#a9f778",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-tint": "#2e6c00",
+                    "on-tertiary-fixed": "#410000",
+                    "inverse-primary": "#8eda5f",
+                    "secondary-container": "#9ae1ff",
+                    "glass-surface": "rgba(255, 255, 255, 0.25)",
+                    "tertiary-fixed": "#ffdad5",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "tertiary": "#b02d21",
+                    "surface": "#f8f9fa",
+                    "surface-container-highest": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "unit": "8px",
+                    "container-margin": "32px",
+                    "xs": "4px",
+                    "xl": "64px",
+                    "gutter": "16px",
+                    "sm": "12px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Be Vietnam Pro", "sans-serif"],
+                    "headline-md": ["Be Vietnam Pro", "sans-serif"],
+                    "label-capsule": ["Be Vietnam Pro", "sans-serif"],
+                    "display-lg": ["Be Vietnam Pro", "sans-serif"],
+                    "body-lg": ["Be Vietnam Pro", "sans-serif"],
+                    "display-lg-mobile": ["Be Vietnam Pro", "sans-serif"]
+            },
+            "fontSize": {
+                    "headline-sm": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                    "headline-md": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+                    "label-capsule": ["20px", { "lineHeight": "24px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                    "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                    "body-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                    "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background w-full h-screen overflow-hidden flex items-center justify-center relative font-body-lg">
+<!-- Background Layer: Simulated vibrant farm scene -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center z-0" data-alt="A lush, vibrant cartoon-style farm landscape with rolling green hills, a bright blue sky, and friendly looking farm animals in the distance. The lighting is sunny and warm, creating a premium, magical liquid glassmorphism aesthetic suitable for a high-end children's educational game. Soft, colorful and inviting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXZOyqr5qlvwWbk-V9SW5bfCXNlhtzIhznuEzXTbnqhIqS1yFp3piU06PWPCFKaVj_oA7pVsYZWCVxiPrKy6AZWXtIxcT5IU3yMHNeIs-XjyCrBLIqZMtiWr5qNnTChH5lk3JPQCernVMEp-U3x3hTn4PwSlnaKZeJmByuw1Pz2_-BzUVQOsT7vqYHKYseXB8vfe9TIvPCXEsnE451H3nN5ISQb-3bwPollB_wblUdMLypGNE8bQbf0AGEWrUU3dRU-k-87MYvbq-T');">
+</div>
+<!-- Scrim & Heavy Blur Layer for Modal Focus -->
+<div class="absolute inset-0 w-full h-full bg-scrim backdrop-blur-[16px] z-10"></div>
+<!-- Main Overlay Container -->
+<div class="relative z-20 w-full max-w-[400px] px-container-margin flex flex-col items-center justify-center animate-pop-in">
+<!-- Celebration Confetti/Sparkles (Decorative) -->
+<div class="absolute w-full h-full pointer-events-none z-30">
+<span class="material-symbols-outlined text-sunlight-yellow absolute top-[-40px] left-[20px] text-4xl animate-sparkle">auto_awesome</span>
+<span class="material-symbols-outlined text-tertiary-container absolute top-[-20px] right-[10px] text-3xl animate-sparkle delay-100">auto_awesome</span>
+<span class="material-symbols-outlined text-primary-fixed absolute bottom-[60px] left-[-10px] text-5xl animate-sparkle delay-200">auto_awesome</span>
+<span class="material-symbols-outlined text-secondary-container absolute bottom-[100px] right-[20px] text-4xl animate-sparkle">auto_awesome</span>
+</div>
+<!-- Glassmorphism Card -->
+<div class="glass-panel rounded-xl w-full p-lg flex flex-col items-center justify-center animate-pulse-glow shadow-[0_16px_40px_rgba(46,108,0,0.2)]">
+<!-- Stars -->
+<div class="flex flex-row gap-sm mb-md">
+<span class="material-symbols-outlined text-sunlight-yellow text-[64px] animate-bounce-subtle drop-shadow-[0_4px_12px_rgba(244,208,63,0.5)] delay-100" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sunlight-yellow text-[80px] animate-bounce-subtle drop-shadow-[0_4px_12px_rgba(244,208,63,0.5)] transform -translate-y-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sunlight-yellow text-[64px] animate-bounce-subtle drop-shadow-[0_4px_12px_rgba(244,208,63,0.5)] delay-200" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<!-- Headline -->
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-primary text-center mb-xl drop-shadow-md">
+                Great Job!
+            </h1>
+<!-- Play Again Button -->
+<button class="glass-button w-full h-[88px] rounded-full flex items-center justify-center gap-sm group relative overflow-hidden">
+<!-- Inner glow effect for button -->
+<div class="absolute inset-0 bg-primary-container opacity-30 group-hover:opacity-50 transition-opacity duration-300"></div>
+<span class="material-symbols-outlined text-on-primary text-3xl z-10" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="font-label-capsule text-label-capsule text-on-primary z-10 drop-shadow-sm">Play Again!</span>
+</button>
+</div>
+</div>
+</body></html>

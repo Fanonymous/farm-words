@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Farm Words - Main Scene</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "scrim": "rgba(0, 0, 0, 0.30)",
+                      "sunlight-yellow": "#F4D03F",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#001f29",
+                      "on-primary-fixed-variant": "#215100",
+                      "on-surface": "#191c1d",
+                      "secondary": "#0c6780",
+                      "secondary-fixed-dim": "#89d0ed",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f3f4f5",
+                      "tertiary-fixed-dim": "#ffb4a9",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#edeeef",
+                      "outline-variant": "#c1cab5",
+                      "on-secondary": "#ffffff",
+                      "surface-bright": "#f8f9fa",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#ff9a8b",
+                      "success-glow": "#A8E063",
+                      "outline": "#717a68",
+                      "on-tertiary-container": "#8e130c",
+                      "secondary-fixed": "#baeaff",
+                      "on-primary-container": "#215100",
+                      "surface-container-high": "#e7e8e9",
+                      "on-surface-variant": "#41493a",
+                      "on-background": "#191c1d",
+                      "primary-container": "#7ec850",
+                      "background": "#f8f9fa",
+                      "glass-border": "rgba(255, 255, 255, 0.50)",
+                      "primary-fixed-dim": "#8eda5f",
+                      "inverse-surface": "#2e3132",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#092100",
+                      "on-tertiary-fixed-variant": "#8e130c",
+                      "surface-variant": "#e1e3e4",
+                      "on-secondary-fixed-variant": "#004d62",
+                      "on-secondary-container": "#09657f",
+                      "primary": "#2e6c00",
+                      "primary-fixed": "#a9f778",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-tint": "#2e6c00",
+                      "on-tertiary-fixed": "#410000",
+                      "inverse-primary": "#8eda5f",
+                      "secondary-container": "#9ae1ff",
+                      "glass-surface": "rgba(255, 255, 255, 0.25)",
+                      "tertiary-fixed": "#ffdad5",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#d9dadb",
+                      "tertiary": "#b02d21",
+                      "surface": "#f8f9fa",
+                      "surface-container-highest": "#e1e3e4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "unit": "8px",
+                      "container-margin": "32px",
+                      "xs": "4px",
+                      "xl": "64px",
+                      "gutter": "16px",
+                      "sm": "12px",
+                      "lg": "40px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Be Vietnam Pro", "sans-serif"],
+                      "headline-md": ["Be Vietnam Pro", "sans-serif"],
+                      "label-capsule": ["Be Vietnam Pro", "sans-serif"],
+                      "display-lg": ["Be Vietnam Pro", "sans-serif"],
+                      "body-lg": ["Be Vietnam Pro", "sans-serif"],
+                      "display-lg-mobile": ["Be Vietnam Pro", "sans-serif"]
+              },
+              "fontSize": {
+                      "headline-sm": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                      "headline-md": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+                      "label-capsule": ["20px", { "lineHeight": "24px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                      "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                      "body-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #89CFF0; /* Light sky blue fallback */
+            overflow: hidden;
+            touch-action: none; /* Prevent pull-to-refresh on mobile */
+        }
+        
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(168, 224, 99, 0.15);
+        }
+        
+        .glass-label {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .interactive-element {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        
+        .interactive-element:active {
+            transform: scale(0.96);
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(244, 208, 63, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(244, 208, 63, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 208, 63, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="h-full w-full relative antialiased flex flex-col">
+<!-- Full Screen Background Illustration -->
+<div class="absolute inset-0 z-0">
+<img alt="Vibrant, idyllic farm landscape" class="w-full h-full object-cover" data-alt="A highly detailed, vibrant, and magical 3D illustration of a sunny farm landscape designed for a premium children's educational game. The scene features rolling green meadows, a bright blue sky with fluffy white clouds, and a distant red barn. The aesthetic is bright, glossy, and friendly, utilizing a liquid glassmorphism style with soft, luminous highlights. The lighting is sunny and cheerful, casting soft, colorful shadows that enhance the magical, nurturing vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfnQ1KyfY8AbQurpSHUE8XsERjQswJqC_cAD7j7upOwryt5PyF2Lu3dkmUHUOeZ6AcHbMbJSmSrCYrWGphojhiiNnN4QrD6NkkXAnCWPvawguNLpCU8iEV3UzV620VRU9iDFBTInd3PO2a3dw__MFjBKTAV3O0c4V3jcmUGTfqOry3jz-olqWU_7jj5HZi82ihV_EclI7Yn6VNQ49LlUCLZFauAhBdmR0m_FuFuLDdi8eZ5j5hKL0lgr_Gy-t7GtV1gG1eeqewsZge"/>
+</div>
+<!-- Top App Bar - Progress -->
+<!-- Interactive Scene Container -->
+<main class="relative flex-1 z-10 w-full h-full overflow-hidden">
+<!-- Interactive Elements positioned abstractly -->
+<!-- Barn -->
+<div class="absolute top-[30%] left-[10%] interactive-element float-animation" style="animation-delay: 0s;">
+<div class="w-32 h-32 liquid-glass rounded-xl flex items-center justify-center flex-col gap-2 p-2 relative overflow-hidden group">
+<img alt="Red Barn" class="absolute inset-0 w-full h-full object-cover opacity-90 rounded-xl" data-alt="A cute, friendly red barn for a children's educational game. Classic American style with a white cross door. High-fidelity 3D cartoon style, soft studio lighting, vivid colors, smooth textures. Glassmorphism aesthetic with soft glows. White background." src="https://lh3.googleusercontent.com/aida/ADBb0uhy60CkVrOaEl-fWkXTwUyhezGqH8wLKR_VlW3TUny69WJWDAGGVp8z34ljlsGTtpUYYn_CzMTbbXSDDV106aEXhaS4yiYwAKhDVBtvX-AvTj9R9HDIf-zrkafppnMeIEQdMvQWBPG8b-GpgVLONMISQHa9EYtcOjvPCnpoHe4S8uD0F43c9Lq9GSwuf8W5snA3C9aMGInl0B2Na9vXLGa6zzBWkNxI5UDP0bAGZrxqtbwhD-uV95goCJhP"/>
+<span class="font-label-capsule text-label-capsule text-white glass-label px-3 py-1 rounded-full z-10 relative shadow-md mt-auto mb-1">Barn</span>
+</div>
+</div>
+<!-- Cow -->
+<div class="absolute top-[50%] right-[15%] interactive-element float-animation" style="animation-delay: 0.5s;">
+<div class="w-28 h-28 liquid-glass rounded-full flex items-center justify-center flex-col gap-2 p-2 relative overflow-hidden group border-2 border-sunlight-yellow shadow-[0_0_20px_rgba(244,208,63,0.3)]">
+<img alt="Cute Cow" class="absolute inset-0 w-full h-full object-cover opacity-90 rounded-full" data-alt="A cute, friendly black-and-white cow for a children's educational game. Large expressive eyes, rounded chubby proportions, standing on a patch of green grass. High-fidelity 3D cartoon style, soft studio lighting, vivid colors, smooth textures. Glassmorphism aesthetic with soft glows, matching the style of the yellow hen in IMAGE_13. White background." src="https://lh3.googleusercontent.com/aida/ADBb0ug-UntDX6-W03z1oly36OMHJiMdflFFA71m3mSclmLu6h-R-0yTlWgJaLH1V_MQUxXv6Lo7YnJM6dx27DM63puFue4oaHHB-Q5hBkAqdW9zcYBsNTjdHGRCVvWIKYqWoCWnrrafYsoU5Jkv4VdFCdV5nJsG2O8rMlnFFVsGN77yquoSFYCXOiXSGWzTZUtGhhCPyhtmVuNgeldjm6srNahNVE5JuS1-Lw6K6Wr4gjQZy6kNCK4jwhFH5y8"/>
+<span class="font-label-capsule text-label-capsule text-white glass-label px-3 py-0.5 rounded-full z-10 relative shadow-md mt-auto mb-1">Cow</span>
+</div>
+</div>
+<!-- Pig -->
+<div class="absolute bottom-[30%] left-[25%] interactive-element float-animation" style="animation-delay: 1s;">
+<div class="w-24 h-24 liquid-glass rounded-full flex items-center justify-center flex-col gap-2 p-2 relative overflow-hidden group">
+<img alt="Cute Pig" class="absolute inset-0 w-full h-full object-cover opacity-90 rounded-full" data-alt="A cute, friendly pink pig for a children's educational game. Large expressive eyes, rounded chubby proportions, standing in a small puddle of mud. High-fidelity 3D cartoon style, soft studio lighting, vivid colors, smooth textures. Inspired by the style of the yellow hen in IMAGE_9. White background." src="https://lh3.googleusercontent.com/aida/ADBb0uiTyTl3-QhrmLFzQTX3CY55KHyKirWgnWiuQ55-T1XrrjVPhBj9TW9SAQ5yjJ2uz19YQTDH2nICy3jT3NehYvpjzajlvL1qD_Wt7sTr3jkFA_Anmb3Mo9EH0rQCFlpLjdEEJMvIafdsYp6hesaRy7-BFhlZwjlpmtSB1lf_QtKldGJuwGqBTRCQ5KimEEWG2LJxIIycKFTWwhhxTdoyOXRwgQolzJCryamGbIQ_HYsLA7cjBS_OLvJzVOTQ"/>
+<span class="font-label-capsule text-label-capsule text-white glass-label px-3 py-0.5 rounded-full z-10 relative shadow-md mt-auto mb-1">Pig</span>
+</div>
+</div>
+<!-- Tractor -->
+<div class="absolute bottom-[20%] right-[30%] interactive-element float-animation" style="animation-delay: 1.5s;">
+<div class="w-36 h-24 liquid-glass rounded-xl flex items-center justify-center flex-col gap-2 p-2 relative overflow-hidden group">
+<img alt="Green Tractor" class="absolute inset-0 w-full h-full object-cover opacity-90 rounded-xl" data-alt="A cute, friendly green tractor for a children's educational game. Large rounded wheels, shiny metallic and plastic surfaces. High-fidelity 3D cartoon style, soft studio lighting, vivid colors, smooth textures. Glassmorphism aesthetic with soft glows. White background." src="https://lh3.googleusercontent.com/aida/ADBb0ugmZvyVUB_gHg3PS-7s-r_9GUsHpyKbTYdB9lBbT58OzB-1VGfV4WWmhNwWwNGLsHBdJcHx03njln-R7F5hS3smZAUImGExkTSINByWMKSeXmaSj8zSjD94nF0urLCyXq34W-bciogq3vHN6wgQPEgSlciBBzz9ofovnDfvjcOfhlzdf2AYou6Sn5qALjH7eLe87nDhoVTTuOTXg-XhS_ki5xvjMt2uvu4cPkYVWguNOWlq6px3WeFQOnjJ"/>
+<span class="font-label-capsule text-label-capsule text-white glass-label px-3 py-1 rounded-full z-10 relative shadow-md mt-auto mb-1">Tractor</span>
+</div>
+</div>
+<!-- Horse -->
+<div class="absolute top-[15%] right-[35%] interactive-element float-animation" style="animation-delay: 0.75s;">
+<div class="w-28 h-28 liquid-glass rounded-full flex items-center justify-center flex-col gap-2 p-2 relative overflow-hidden group">
+<img alt="Horse" class="absolute inset-0 w-full h-full object-cover opacity-90 rounded-full" data-alt="A cute, friendly brown horse for a children's educational game. Large expressive eyes, rounded proportions, standing by a wooden farm fence. High-fidelity 3D cartoon style, soft studio lighting, vivid colors, smooth textures. Glassmorphism aesthetic with soft glows. White background." src="https://lh3.googleusercontent.com/aida/ADBb0uhVotJrnPDP7ckAPHggckMBREi6hL6zcCK6zFdvwztl0Qr06VGZzqE0KOGJgAghyuck9i2pPMRJ3KJFiDSYDCUHF97ypN1L0y2NE2BGJUuSXXsdx6gyYv6B8jV2pZ1JhesN1pPq4-aIOY10PuUIkAQJYxyiQPc6xAX6DYj9Nw2RAXObbl4wpvPX97c1liSR6qoc0fKT59mqZU0MsVo6YnvdPflOX75SUYt9euVR4nJknRrn7MsXEsYEBD3j"/>
+<span class="font-label-capsule text-label-capsule text-white glass-label px-3 py-0.5 rounded-full z-10 relative shadow-md mt-auto mb-1">Horse</span>
+</div>
+</div>
+<!-- Chicken -->
+<div class="absolute bottom-[45%] left-[45%] interactive-element float-animation" style="animation-delay: 1.25s;">
+<div class="w-28 h-28 liquid-glass rounded-full flex items-center justify-center flex-col gap-2 p-2 relative overflow-hidden group">
+<img alt="Chicken" class="absolute inset-0 w-full h-full object-cover opacity-90 rounded-full" data-alt="A cute, friendly yellow hen (chicken) for a children's educational game. Big expressive eyes, rounded proportions, pecking at some grain. High-fidelity 3D cartoon style, soft studio lighting, vivid colors, smooth textures. Glassmorphism aesthetic with soft glows. White background." src="https://lh3.googleusercontent.com/aida/ADBb0ug6VyDLYhuYULIwwrZZQBopHt0HsGpO5qUpWXD72tZ3lS8N0hfD3-pqeYHVpoZjMaaF-hTJ-0lr3lWkgavIHJN7j5In1InyOoyljnWtYDWyn-DknMZasuLDkm1WBwfuMcqnwL04k-MGc8yQ6aE91ojvXWPCwM7Tk1C7hYFxIYdjx8UcHxAJl8mxC4bsAUrVUthZS581Gqjp9VQepoa-Mn7n-M5wMZFC7Sna2e-JjbAVIpxDuyBUEh6-sGw"/>
+<span class="font-label-capsule text-label-capsule text-white glass-label px-3 py-0.5 rounded-full z-10 relative shadow-md mt-auto mb-1">Chicken</span>
+</div>
+</div></main>
+<!-- Bottom Nav Bar -->
+<script>
+        // Simple interaction feedback
+        document.querySelectorAll('.interactive-element').forEach(el => {
+            el.addEventListener('pointerdown', function() {
+                this.style.transform = 'scale(0.96)';
+                this.style.backdropFilter = 'blur(32px)';
+            });
+            el.addEventListener('pointerup', function() {
+                this.style.transform = '';
+                this.style.backdropFilter = '';
+            });
+            el.addEventListener('pointerleave', function() {
+                this.style.transform = '';
+                this.style.backdropFilter = '';
+            });
+        });
+    </script>
+</body></html>

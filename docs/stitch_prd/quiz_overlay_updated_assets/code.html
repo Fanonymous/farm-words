@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Farm Words - Quiz Overlay</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Brand Anchors -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "scrim": "rgba(0, 0, 0, 0.30)",
+                        "sunlight-yellow": "#F4D03F",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001f29",
+                        "on-primary-fixed-variant": "#215100",
+                        "on-surface": "#191c1d",
+                        "secondary": "#0c6780",
+                        "secondary-fixed-dim": "#89d0ed",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "outline-variant": "#c1cab5",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#ff9a8b",
+                        "success-glow": "#A8E063",
+                        "outline": "#717a68",
+                        "on-tertiary-container": "#8e130c",
+                        "secondary-fixed": "#baeaff",
+                        "on-primary-container": "#215100",
+                        "surface-container-high": "#e7e8e9",
+                        "on-surface-variant": "#41493a",
+                        "on-background": "#191c1d",
+                        "primary-container": "#7ec850",
+                        "background": "#f8f9fa",
+                        "glass-border": "rgba(255, 255, 255, 0.50)",
+                        "primary-fixed-dim": "#8eda5f",
+                        "inverse-surface": "#2e3132",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#092100",
+                        "on-tertiary-fixed-variant": "#8e130c",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#004d62",
+                        "on-secondary-container": "#09657f",
+                        "primary": "#2e6c00",
+                        "primary-fixed": "#a9f778",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-tint": "#2e6c00",
+                        "on-tertiary-fixed": "#410000",
+                        "inverse-primary": "#8eda5f",
+                        "secondary-container": "#9ae1ff",
+                        "glass-surface": "rgba(255, 255, 255, 0.25)",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "tertiary": "#b02d21",
+                        "surface": "#f8f9fa",
+                        "surface-container-highest": "#e1e3e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "unit": "8px",
+                        "container-margin": "32px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Be Vietnam Pro", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "sans-serif"],
+                        "label-capsule": ["Be Vietnam Pro", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "body-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "display-lg-mobile": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-md": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+                        "label-capsule": ["20px", { "lineHeight": "24px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    },
+                    "animation": {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spring-in': 'springIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards'
+                    },
+                    "keyframes": {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1', filter: 'drop-shadow(0 0 15px rgba(244,208,63,0.5))' },
+                            '50%': { opacity: '.7', filter: 'drop-shadow(0 0 5px rgba(244,208,63,0.2))' },
+                        },
+                        springIn: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base Material Symbols setup */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Prevent overscroll bounce on mobile to keep app feel */
+        body {
+            overscroll-behavior-y: none;
+        }
+
+        /* Glass interaction styles */
+        .glass-btn-active {
+            transform: scale(0.96) !important;
+            background-color: rgba(255,255,255,0.4) !important;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .quiz-card-correct {
+            border-color: #F4D03F !important;
+            box-shadow: 0 0 20px rgba(244,208,63,0.6) !important;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<!--
+  Body background is a placeholder for the vibrant farm scene. 
+  Using a fixed layout optimized for mobile dimensions (750x1334 aspect ratio).
+-->
+<body class="bg-background w-full h-screen overflow-hidden flex items-center justify-center font-body-lg text-on-surface antialiased relative">
+<!-- Background Layer (Level 0: The World) -->
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="A vibrant, whimsical illustration of a green farm meadow under a bright blue sky. Lush, bouncy hills roll into the distance with a few stylized, fluffy white clouds. The style is premium, high-fidelity digital art aimed at children, featuring soft, glowing lighting and a warm, inviting atmosphere consistent with a liquid glassmorphism UI theme. Colors are bright, saturated, and magical." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBiIugYoqyvs50SQ9Gzdsaj0-6OH02yn-O4cqg5aISB_1xYP0QJw0_B_Sqv2JFB7hLCzgSwX4hOti4gpOCPWPmZDwQ6tMCFYUL5enehRKG9lARuiNclpuzMg4rFpOifBYmlgKxwwwzsevRTZcdhmpzHM2w8FAJ43gZ3AUblo5w7Yx_MgkVAoB-SfwQy2bNaKiGDFNxIUjbt51ehhDo87IZUgchw1p8GwlrQHndNXNGlY2dmos3iyI2loP3VISDHc5enUh0ddSGh5vAz');">
+</div>
+<!-- Scrim Overlay (Level 1: The Glass - pushes background away) -->
+<div class="absolute inset-0 z-10 bg-scrim backdrop-blur-[16px] transition-opacity duration-300"></div>
+<!-- Main Content Canvas (Level 2 & 3: Floating UI) -->
+<main class="relative z-20 w-full h-full max-w-[750px] mx-auto flex flex-col justify-center items-center px-container-margin py-xl">
+<!-- Top App Bar (Hidden for this specific modal flow, but included structurally if needed later, suppressing per instructions for focused journey) -->
+<!-- Quiz Modal Container -->
+<div class="w-full flex flex-col items-center animate-spring-in">
+<!-- Prompt Area (Level 2) -->
+<div class="w-full bg-glass-surface backdrop-blur-[24px] border border-glass-border rounded-xl p-md flex items-center justify-between shadow-[0_8px_32px_0_rgba(168,224,99,0.2)] mb-xl animate-float">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight flex-1">Find the cow!</h1>
+<!-- Speaker Button -->
+<button aria-label="Play sound" class="w-[88px] h-[88px] flex-shrink-0 bg-glass-surface border border-glass-border rounded-full flex items-center justify-center shadow-[0_4px_16px_0_rgba(0,0,0,0.1)] active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</button>
+</div>
+<!-- Quiz Options Grid (Level 2) -->
+<div class="w-full flex justify-between gap-gutter">
+<!-- Option 1: Pig -->
+<button class="flex-1 aspect-square bg-[rgba(255,255,255,0.35)] backdrop-blur-[24px] border-[1px] border-glass-border rounded-xl shadow-[0_8px_24px_rgba(46,108,0,0.15)] flex flex-col items-center justify-center p-sm active:scale-96 active:bg-[rgba(255,255,255,0.45)] transition-all duration-200 group relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center opacity-90 group-hover:scale-105 transition-transform duration-500" data-alt="A close-up, high-quality photograph of a cute pink piglet standing in a clean, bright grassy area. The lighting is soft and cheerful, fitting a premium children's educational app aesthetic. The image is cropped to fit a square tile and has a magical, vibrant feel." style="background-image: url('https://lh3.googleusercontent.com/aida/ADBb0uiTyTl3-QhrmLFzQTX3CY55KHyKirWgnWiuQ55-T1XrrjVPhBj9TW9SAQ5yjJ2uz19YQTDH2nICy3jT3NehYvpjzajlvL1qD_Wt7sTr3jkFA_Anmb3Mo9EH0rQCFlpLjdEEJMvIafdsYp6hesaRy7-BFhlZwjlpmtSB1lf_QtKldGJuwGqBTRCQ5KimEEWG2LJxIIycKFTWwhhxTdoyOXRwgQolzJCryamGbIQ_HYsLA7cjBS_OLvJzVOTQ');">
+</div>
+</button>
+<!-- Option 2: Cow (Target) -->
+<!-- Note: Adding JS hooks for the correct interaction -->
+<button class="flex-1 aspect-square bg-[rgba(255,255,255,0.35)] backdrop-blur-[24px] border-[1px] border-glass-border rounded-xl shadow-[0_8px_24px_rgba(46,108,0,0.15)] flex flex-col items-center justify-center p-sm active:scale-96 transition-all duration-200 group relative overflow-hidden" id="correct-answer">
+<div class="absolute inset-0 bg-cover bg-center opacity-90 group-hover:scale-105 transition-transform duration-500" data-alt="A friendly, cartoon-like photograph of a black and white cow looking directly at the camera in a sunny green pasture. The lighting is bright and warm, complementing the liquid glass UI theme. The cow appears approachable and soft, suitable for a high-end kids' game." style="background-image: url('https://lh3.googleusercontent.com/aida/ADBb0ug6VyDLYhuYULIwwrZZQBopHt0HsGpO5qUpWXD72tZ3lS8N0hfD3-pqeYHVpoZjMaaF-hTJ-0lr3lWkgavIHJN7j5In1InyOoyljnWtYDWyn-DknMZasuLDkm1WBwfuMcqnwL04k-MGc8yQ6aE91ojvXWPCwM7Tk1C7hYFxIYdjx8UcHxAJl8mxC4bsAUrVUthZS581Gqjp9VQepoa-Mn7n-M5wMZFC7Sna2e-JjbAVIpxDuyBUEh6-sGw');">
+</div>
+<!-- Success Overlay (hidden initially) -->
+<div class="absolute inset-0 bg-sunlight-yellow bg-opacity-30 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none" id="success-overlay" style="background-image: url('https://lh3.googleusercontent.com/aida/ADBb0ug6VyDLYhuYULIwwrZZQBopHt0HsGpO5qUpWXD72tZ3lS8N0hfD3-pqeYHVpoZjMaaF-hTJ-0lr3lWkgavIHJN7j5In1InyOoyljnWtYDWyn-DknMZasuLDkm1WBwfuMcqnwL04k-MGc8yQ6aE91ojvXWPCwM7Tk1C7hYFxIYdjx8UcHxAJl8mxC4bsAUrVUthZS581Gqjp9VQepoa-Mn7n-M5wMZFC7Sna2e-JjbAVIpxDuyBUEh6-sGw');">
+<span class="material-symbols-outlined text-white text-[64px] animate-pulse-glow" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+</button>
+<!-- Option 3: Sheep -->
+<button class="flex-1 aspect-square bg-[rgba(255,255,255,0.35)] backdrop-blur-[24px] border-[1px] border-glass-border rounded-xl shadow-[0_8px_24px_rgba(46,108,0,0.15)] flex flex-col items-center justify-center p-sm active:scale-96 active:bg-[rgba(255,255,255,0.45)] transition-all duration-200 group relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center opacity-90 group-hover:scale-105 transition-transform duration-500" data-alt="A soft, fluffy white sheep standing in a bright, vivid green field under sunny lighting. The image has a magical, slightly enhanced vibrancy typical of a premium educational game for children. The sheep looks gentle and cute within the square frame." style="background-image: url('https://lh3.googleusercontent.com/aida/ADBb0uhOJDP3bY8bS5UfzKIOI_7lj5WZajl1fbObJk-yR1VfdYZcAGU2_l5efvG9z4_Lgv5fCEmLpjrwzar8aQoOKyfaqhTzIOwfSPPXqsqYTe0fOq-a7giX3-3W50WKOsI2PU-Aa7HEM7_ZholH1yAP9X1p74k62piLZAL0ERJ39rn9gLijaRzmbD6G1RwmtYywRekisxSLKADyy2xMMrS5V8uHH_dY36VMivI_d7I3XsaogHON5wu3WyDE-9wB');">
+</div>
+</button>
+</div>
+<!-- Progress Indicator (Level 2) -->
+<div class="mt-xl w-full max-w-[200px] h-[16px] bg-glass-surface backdrop-blur-[12px] border border-glass-border rounded-full flex overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]">
+<!-- Filled portion -->
+<div class="w-1/3 h-full bg-sunlight-yellow shadow-[0_0_10px_#F4D03F] rounded-full transition-all duration-500 ease-out"></div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (Suppressed per instructions: Task-Focused/Linear journey implies hiding the shell to prioritize content canvas) -->
+<script>
+        // Simple micro-interaction for the correct answer
+        document.addEventListener('DOMContentLoaded', () => {
+            const correctBtn = document.getElementById('correct-answer');
+            const successOverlay = document.getElementById('success-overlay');
+
+            correctBtn.addEventListener('click', function() {
+                // Apply correct state styling
+                this.classList.add('quiz-card-correct');
+                successOverlay.classList.remove('opacity-0');
+                successOverlay.classList.add('opacity-100');
+                
+                // Add a small bounce
+                this.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+
+                // In a real app, this would trigger a sound and transition to the next state
+            });
+
+            // Add basic touch feedback to other buttons
+            const buttons = document.querySelectorAll('button:not(#correct-answer)');
+            buttons.forEach(btn => {
+                btn.addEventListener('touchstart', function() {
+                    this.classList.add('glass-btn-active');
+                }, {passive: true});
+                
+                btn.addEventListener('touchend', function() {
+                    this.classList.remove('glass-btn-active');
+                });
+                
+                btn.addEventListener('mousedown', function() {
+                    this.classList.add('glass-btn-active');
+                });
+                
+                btn.addEventListener('mouseup', function() {
+                    this.classList.remove('glass-btn-active');
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.classList.remove('glass-btn-active');
+                });
+            });
+        });
+    </script>
+</body></html>
